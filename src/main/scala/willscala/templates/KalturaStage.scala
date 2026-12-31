@@ -4,7 +4,7 @@ import com.wbillingsley.veautiful.DiffNode
 import com.wbillingsley.veautiful.html.{<, DHtmlComponent, ^}
 import org.scalajs.dom.{Element, Node}
 
-case class KalturaStage(videoId:String, partnerId:String, size:(Int, Int) = (1600, 960)) extends DHtmlComponent {
+case class KalturaStage(videoId:String, partnerId:String, size:(Int, Int) = (1680, 960)) extends DHtmlComponent {
 
   override protected def render = {
     val (width, height) = size

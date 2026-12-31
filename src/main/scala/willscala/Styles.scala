@@ -28,11 +28,16 @@ object Styles {
   ).register()
   
   def installStyles():Unit = {
+    // Veautiful 0.4 lays slides out as a column. These decks were written for 0.3, which used a row. (It affects slides
+    // whose content relies on filling the slide's height.)
+    VSlides.defaultTheme.addRules("flex-direction: row;")
+
+    // Shared by the site's pages and its challenges
+    site.pageLayout.themeStyle.addRules("--site-nav-background: #373a3c; --site-nav-border: none;")
+
     site.pageLayout.leftSideBarStyle.addRules(Map(
       "" -> """
-              |background: #373a3c;
               |color: rgb(186, 186, 186);
-              |border: none;
               |""".stripMargin,
       " a" ->
         """color: rgb(186, 186, 186);
@@ -48,12 +53,6 @@ object Styles {
               |""".stripMargin,
     ))
 
-    site.pageLayout.sideBarToggleStyle.addRules(
-      """
-        |background: #373a3c;
-        |border: none;
-        |""".stripMargin)
-    
     styleSuite.addGlobalRules(
       """@import url(https://fonts.googleapis.com/css?family=Fira+Mono|Fira+Sans|Lato|Playfair+Display:ital@1);
         |

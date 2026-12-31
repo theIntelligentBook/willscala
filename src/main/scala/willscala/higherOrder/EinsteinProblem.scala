@@ -242,7 +242,7 @@ def renderStreet(s:Street):VHtmlContent = <.table(^.cls := streetTableStyling.cl
 )
 
 
-class StreetWidget(s:Street) extends VHtmlComponent {
+class StreetWidget(s:Street) extends DHtmlComponent {
 
   var street = s
 
