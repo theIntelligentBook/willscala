@@ -30,9 +30,8 @@ libraryDependencies ++= Seq(
   // macrotask executor
   "org.scala-js" %% "scala-js-macrotask-executor" % "1.1.1",
 
-  // From JitPack. These only need a single %, as they are top-level projects there. They are pinned to a commit, so
-  // that this site only changes version when we choose to.
-  "com.github.wbillingsley" % "lavamaze" % "de67885fed"
+  // From JitPack. This only needs a single %, as it is a top-level project there
+  "com.github.wbillingsley" % "lavamaze" % "master-SNAPSHOT"
 )
 
 val deployFast = taskKey[Unit]("Copies the fastLinkJS script to deployscripts/")
