@@ -1,0 +1,12 @@
+{
+  "devDependencies": {
+    "webpack": "^5.64.2",
+    "webpack-cli": "^4.9.2",
+    "yarn": "^1.22.17"
+  },
+  "dependencies": {
+    "marked": "^4.0.4",
+    "mermaid": "^9.0.1",
+    "highlight.js": "^11.7.0"
+  }
+}
