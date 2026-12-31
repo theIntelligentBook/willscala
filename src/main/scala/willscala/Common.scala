@@ -19,18 +19,14 @@ object Marked extends js.Object:
   def parse(s:String, d:js.Dictionary[js.Function]):String = js.native
   def parseInline(s:String):String = js.native
 
-given markdown:Markup = new Markup({ (s:String) => Marked.parse(s, js.Dictionary("highlight" -> 
+given markdown:Markup = Markup({ (s:String) => Marked.parse(s, js.Dictionary("highlight" -> 
     { (code:String, lang:String) => 
       import scalajs.js.DynamicImplicits.truthValue
       val l = if HLJS.getLanguage(lang) then lang else "plaintext"
       HLJS.highlight(code, js.Dictionary("language" -> l)).value 
     }
   )) 
-}) {
-  // In Veautiful 0.4, a markdown slide's content is placed directly in the slide, which is a flexbox. That ignores floats,
-  // and stops margins collapsing. These decks were written for 0.3, so put the content in a div, as it did.
-  override def apply(data:String) = div(data)
-}
+})
 
 @js.native
 @JSImport("mermaid", JSImport.Default)
